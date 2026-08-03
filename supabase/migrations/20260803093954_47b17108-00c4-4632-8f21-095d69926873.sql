@@ -1,0 +1,16 @@
+revoke execute on function public.has_role(uuid, public.app_role) from public, anon;
+revoke execute on function public.is_admin() from public, anon;
+revoke execute on function public.my_operator_id() from public, anon;
+revoke execute on function public.my_driver_id() from public, anon;
+revoke execute on function public.charger_is_mine(uuid) from public, anon;
+revoke execute on function public.station_is_mine(uuid) from public, anon;
+revoke execute on function public.session_is_visible(uuid) from public, anon;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.update_updated_at_column() from public, anon, authenticated;
+grant execute on function public.has_role(uuid, public.app_role) to authenticated;
+grant execute on function public.is_admin() to authenticated;
+grant execute on function public.my_operator_id() to authenticated;
+grant execute on function public.my_driver_id() to authenticated;
+grant execute on function public.charger_is_mine(uuid) to authenticated;
+grant execute on function public.station_is_mine(uuid) to authenticated;
+grant execute on function public.session_is_visible(uuid) to authenticated;

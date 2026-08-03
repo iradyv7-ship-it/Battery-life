@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "battery-value-strategy",
+      "version": "0.1.0",
+      "title": "Battery Value Strategy"
+    },
+    "tools": [
+      {
+        "name": "list_charging_stations",
+        "title": "List charging stations",
+        "description": "List UZA charging and battery-swapping stations in Rwanda with live availability, tariff, uptime and district. Optionally filter by district or status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "district": {
+              "description": "Filter by district, e.g. Gasabo, Kicukiro, Nyarugenge.",
+              "type": "string"
+            },
+            "status": {
+              "description": "Filter by current station status.",
+              "type": "string",
+              "enum": [
+                "available",
+                "occupied",
+                "maintenance"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_investment_sites",
+        "title": "List investment sites",
+        "description": "List UZA station investment opportunities and their stage: open for investment, allocated, under construction or operational, with cost, projected revenue and investor share.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "search_battery_registry",
+        "title": "Search battery registry",
+        "description": "Search the UZA battery registry by id, chemistry, custodian or status, and return open recall/safety notices.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "description": "Free-text query matched against registry records.",
+              "type": "string"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "circularity_metrics",
+        "title": "Circularity metrics",
+        "description": "Regulator-facing circularity metrics: registered kWh, quarantined packs, second-life capacity deployed, material recovered, take-back rate, CO2e avoided and open recalls.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "grade_battery",
+        "title": "Grade a battery pack",
+        "description": "Grade an EV battery pack from its state-of-health, cell imbalance and incident history, returning the UZA grade and recommended lifecycle path (reuse, second life, recycle).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "soh": {
+              "type": "number",
+              "description": "State of health, percent (0-100)."
+            },
+            "imbalance": {
+              "type": "number",
+              "description": "Cell imbalance in millivolts."
+            },
+            "accident": {
+              "default": false,
+              "description": "Pack was in a vehicle accident.",
+              "type": "boolean"
+            },
+            "flood": {
+              "default": false,
+              "description": "Pack was flood exposed.",
+              "type": "boolean"
+            },
+            "fire": {
+              "default": false,
+              "description": "Pack shows thermal or fire damage.",
+              "type": "boolean"
+            },
+            "recall": {
+              "default": false,
+              "description": "Pack is covered by an open recall.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "soh",
+            "imbalance"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "station_licensing_guide",
+        "title": "Charging station licensing guide",
+        "description": "Given a proposed charging or battery-swapping project in Rwanda, return whether a RURA licence is required, the permitting steps by institution, the documents needed, ongoing service obligations and an indicative capital budget (Regulation No 011/ENERGY/RURA/2026).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "public_station",
+                "private_property_point",
+                "charging_swap",
+                "non_charging_swap",
+                "private_use",
+                "home_use"
+              ],
+              "description": "Type of project."
+            },
+            "site": {
+              "default": "greenfield",
+              "type": "string",
+              "enum": [
+                "greenfield",
+                "existing_building"
+              ]
+            },
+            "commercial": {
+              "default": true,
+              "description": "Charging is sold to third parties.",
+              "type": "boolean"
+            },
+            "district": {
+              "default": "Gasabo",
+              "type": "string"
+            },
+            "chargePoints": {
+              "default": 2,
+              "type": "number"
+            },
+            "maxKw": {
+              "default": 50,
+              "type": "number"
+            },
+            "hasDcFast50": {
+              "default": true,
+              "type": "boolean"
+            },
+            "connectorFamilies": {
+              "default": 2,
+              "type": "number"
+            },
+            "atPetrolStation": {
+              "default": false,
+              "type": "boolean"
+            },
+            "swapBays": {
+              "default": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
